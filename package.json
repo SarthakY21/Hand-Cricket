@@ -1,0 +1,13 @@
+{
+  "name": "hand-cricket",
+  "version": "1.0.0",
+  "description": "Hand Cricket — real-time multiplayer hand cricket game.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
