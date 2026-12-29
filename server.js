@@ -783,6 +783,24 @@ const server = http.createServer((req, res) => {
   });
 });
 
+const clients = new Set();
+
+// Heartbeat ping every 25s so Render / mobile proxies never drop idle Quick Match sockets
+setInterval(() => {
+  for (const c of clients) {
+    if (c.closed || c.socket.destroyed) {
+      clients.delete(c);
+      leaveCurrentRoom(c);
+      continue;
+    }
+    try {
+      c.socket.write(encodeFrame(Buffer.alloc(0), 0x9));
+    } catch {
+      c._onClose();
+    }
+  }
+}, 25000).unref();
+
 server.on('upgrade', (req, socket, head) => {
   const key = req.headers['sec-websocket-key'];
   const upgradeHdr = String(req.headers.upgrade || '').toLowerCase();
@@ -816,9 +834,13 @@ server.on('upgrade', (req, socket, head) => {
   socket.write(headers.join('\r\n'));
 
   const client = new WSClient(socket, `p${clientSeq++}`);
+  clients.add(client);
   client.send({ type: 'welcome', id: client.id });
   client.on('message', (msg) => handleMessage(client, msg));
-  client.on('close', () => leaveCurrentRoom(client));
+  client.on('close', () => {
+    clients.delete(client);
+    leaveCurrentRoom(client);
+  });
   if (head && head.length > 0) {
     client._onData(head);
   }
