@@ -11,23 +11,7 @@ Classic childhood **Hand Cricket** as a real-time multiplayer web game — zero 
   - **Mobile:** Opponent's hand sits at the **top** and your hand sits at the **bottom**.
 - **Modes:** Create Room (4-letter code + shareable `?room=CODE` link), Join Room, Quick Match, and solo **Play vs Bot**.
 
-## Run Locally
-```bash
-node server.js
-```
-Open `http://localhost:3000`.
 
-## Host Online Free (Play Even When Your Laptop Is Off)
-
-### Option 1: Render.com (Recommended — Free Tier)
-1. Push this folder to a new **GitHub** repository.
-2. Go to [render.com](https://render.com) → sign in with GitHub → **New +** → **Web Service** (or **Blueprint**, since `render.yaml` is already included!).
-3. Select your repository and click **Deploy Web Service**.
-   - **Runtime:** Node
-   - **Build Command:** *(leave empty)*
-   - **Start Command:** `node server.js`
-   - **Plan:** Free
-4. Wait ~1 minute. Render gives you a permanent `https://your-app.onrender.com` link with automatic `wss://` WebSocket support!
 
 > **Note:** On Render's free tier, the server sleeps after ~15 minutes of inactivity and wakes up automatically (~30–50s) when someone opens the link.
 
