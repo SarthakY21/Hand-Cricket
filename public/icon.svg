@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#14533c"/>
+      <stop offset="100%" stop-color="#071914"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="192" fill="none" stroke="#34d399" stroke-width="10" opacity="0.35"/>
+  <circle cx="256" cy="182" r="92" fill="#fbbf24" opacity="0.22"/>
+  <!-- Stylized Thumbs Up (Sixer) -->
+  <g stroke="#2b1810" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="92" y="220" width="70" height="196" rx="26" fill="#1e293b"/>
+    <line x1="138" y1="242" x2="138" y2="394" stroke="#fbbf24" stroke-width="10"/>
+    <path d="M160 226 L216 226 L228 118 Q236 66 286 74 Q326 82 314 148 L296 206
+             L376 206 Q424 206 424 244 Q424 270 394 278
+             Q424 290 420 318 Q416 346 386 350
+             Q408 364 402 394 Q392 422 346 422 L160 422 Z" fill="#f8caa2"/>
+    <rect x="242" y="92" width="42" height="36" rx="14" fill="#fff4ea" stroke="none"/>
+    <line x1="306" y1="274" x2="392" y2="274" stroke="#e3a577" stroke-width="10"/>
+    <line x1="302" y1="340" x2="386" y2="340" stroke="#e3a577" stroke-width="10"/>
+    <line x1="298" y1="386" x2="378" y2="386" stroke="#e3a577" stroke-width="9"/>
+  </g>
+  <rect x="330" y="76" width="110" height="62" rx="31" fill="#fbbf24"/>
+  <text x="385" y="120" font-family="Arial, sans-serif" font-size="40" font-weight="900" text-anchor="middle" fill="#291602">6!</text>
+</svg>
