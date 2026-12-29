@@ -397,10 +397,28 @@
   }
 
   // ---------------- WebSocket Client ----------------
+  function getWsUrl() {
+    const custom = (window.HAND_CRICKET_SERVER || (() => {
+      try { return localStorage.getItem('hc_server_url') || ''; } catch { return ''; }
+    })()).trim().replace(/\/$/, '');
+    if (custom) {
+      return custom.replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://');
+    }
+    const isNative = Boolean(window.Capacitor?.isNativePlatform?.() || location.protocol === 'capacitor:');
+    if (isNative) return null;
+    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    return `${proto}//${location.host}`;
+  }
+
   function connectWS() {
     if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
-    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    ws = new WebSocket(`${proto}//${location.host}`);
+    const wsUrl = getWsUrl();
+    if (!wsUrl) {
+      $('conn-badge').textContent = '● Offline (Bot Ready)';
+      $('conn-badge').className = 'conn-badge offline';
+      return;
+    }
+    ws = new WebSocket(wsUrl);
 
     ws.addEventListener('open', () => {
       $('conn-badge').textContent = '● Online';
@@ -1417,6 +1435,45 @@
   $('btn-close-rules').addEventListener('click', closeRulesModal);
   $('rules-modal').addEventListener('click', (e) => {
     if (e.target === $('rules-modal')) closeRulesModal();
+  });
+
+  // ---------------- PWA Install & Service Worker ----------------
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    $('btn-install')?.classList.remove('hidden');
+  });
+  $('btn-install')?.addEventListener('click', async () => {
+    SFX.click();
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    try { await deferredInstallPrompt.userChoice; } catch { /* ignore */ }
+    deferredInstallPrompt = null;
+    $('btn-install')?.classList.add('hidden');
+  });
+  window.addEventListener('appinstalled', () => {
+    $('btn-install')?.classList.add('hidden');
+    showToast('Hand Cricket installed! 🎉');
+  });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  // Allow setting custom server URL in native APK by tapping the Offline badge
+  $('conn-badge')?.addEventListener('click', () => {
+    const isNative = Boolean(window.Capacitor?.isNativePlatform?.() || location.protocol === 'capacitor:');
+    if (!isNative && ws && ws.readyState === WebSocket.OPEN) return;
+    const current = (() => { try { return localStorage.getItem('hc_server_url') || ''; } catch { return ''; } })();
+    const entered = prompt('Enter your live Hand Cricket server URL (e.g. https://hand-cricket.onrender.com):', current);
+    if (entered === null) return;
+    try {
+      const clean = entered.trim().replace(/\/$/, '');
+      if (clean) localStorage.setItem('hc_server_url', clean);
+      else localStorage.removeItem('hc_server_url');
+    } catch { /* ignore */ }
+    if (ws) { try { ws.close(); } catch { /* ignore */ } ws = null; }
+    connectWS();
   });
 
   // Boot
