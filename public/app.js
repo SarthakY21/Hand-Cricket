@@ -474,8 +474,9 @@
         clearAllTimers();
         showScreen('lobby');
         $('lobby-title').textContent = 'Finding a Player...';
-        $('lobby-subtitle').textContent = 'Searching the online queue for an opponent.';
+        $('lobby-subtitle').textContent = 'Quick Match pairs two players who tap Quick Match at the same time. Waiting for another player...';
         $('room-code-box').classList.add('hidden');
+        $('btn-lobby-bot').classList.remove('hidden');
         $('lobby-settings-summary').textContent = settingsLabel(msg.settings || getSettings());
         break;
       case 'queue_cancelled':
@@ -732,6 +733,7 @@
         $('lobby-title').textContent = 'Waiting for Opponent...';
         $('lobby-subtitle').textContent = 'Share this room code with a friend to start the toss!';
         $('room-code-box').classList.remove('hidden');
+        $('btn-lobby-bot').classList.add('hidden');
         $('display-room-code').textContent = state.code;
         $('lobby-settings-summary').textContent = settingsLabel(state.settings);
         break;
@@ -1302,6 +1304,12 @@
     showScreen('home');
   }
 
+  $('btn-lobby-bot').addEventListener('click', () => {
+    SFX.click();
+    if (inQueue) sendWS({ type: 'cancel_queue' });
+    inQueue = false;
+    startBotMatch();
+  });
   $('btn-cancel-lobby').addEventListener('click', goHome);
   $('btn-leave-toss').addEventListener('click', goHome);
   $('btn-leave-game').addEventListener('click', goHome);
