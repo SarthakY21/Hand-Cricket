@@ -397,6 +397,8 @@
   }
 
   // ---------------- WebSocket Client ----------------
+  const DEFAULT_LIVE_SERVER = 'https://hand-cricket-dv67.onrender.com';
+
   function getWsUrl() {
     const custom = (window.HAND_CRICKET_SERVER || (() => {
       try { return localStorage.getItem('hc_server_url') || ''; } catch { return ''; }
@@ -405,7 +407,9 @@
       return custom.replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://');
     }
     const isNative = Boolean(window.Capacitor?.isNativePlatform?.() || location.protocol === 'capacitor:');
-    if (isNative) return null;
+    if (isNative) {
+      return DEFAULT_LIVE_SERVER.replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://');
+    }
     const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
     return `${proto}//${location.host}`;
   }
