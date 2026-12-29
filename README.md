@@ -13,7 +13,6 @@ Classic childhood **Hand Cricket** as a real-time multiplayer web game — zero 
 
 
 
-> **Note:** On Render's free tier, the server sleeps after ~15 minutes of inactivity and wakes up automatically (~30–50s) when someone opens the link.
 
 ### Option 2: Railway / Fly.io
 Both detect `package.json` (`npm start` → `node server.js`) and respect `process.env.PORT` automatically.
